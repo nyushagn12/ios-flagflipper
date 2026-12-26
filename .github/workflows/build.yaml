@@ -1,0 +1,32 @@
+name: Build FlagFlipper
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project FlagFlipper.xcodeproj -target FlagFlipper \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64e build
+      - name: Package IPA
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          rm -rf Payload FlagFlipper.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qr FlagFlipper.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlagFlipper-IPA
+          path: FlagFlipper.ipa
+          retention-days: 7
