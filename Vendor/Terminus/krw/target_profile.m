@@ -671,9 +671,10 @@ static const KRWTargetProfile kProfiles[] = {
         .build = "24A446",
         .capabilities = KRWCapabilityBootKCRead | KRWCapabilityBootKCWrite |
             KRWCapabilityUnalignedBufferIO | KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
             KRWCapabilityArbitraryMappedRead | KRWCapabilityArbitraryMappedWrite |
             KRWCapabilityCrossQwordIO | KRWCapabilityCrossPageIO |
-            KRWCapabilityNeighborPreserving | KRWCapabilityNoTargetZero |
+            KRWCapabilityNeighborPreserving |
             KRWCapabilityPersistentLifecycle,
         .staticKernelBase = 0xfffffff00700c000ULL,
         .imageSize = 0x3f40000ULL,
@@ -698,9 +699,9 @@ static const KRWTargetProfile kProfiles[] = {
         .readSinkLowPlane = 237,
         .readSinkHighPlane = 238,
         .hwxCPUSubtype = 5,
-        .readTemplate = "read_s5_template",
+        .readTemplate = "read_template",
         .readTemplateSize = 65536,
-        .readTemplateSHA256 = "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
+        .readTemplateSHA256 = "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
         .writeTemplate = "write_max_template",
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 = "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
@@ -710,11 +711,11 @@ static const KRWTargetProfile kProfiles[] = {
         .exactWriteTemplate = "write_exact6_template",
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 = "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_s5_template",
-        .zeroTemplateSize = 65536,
-        .zeroTemplateSHA256 = "6b0c943a9b5549ab0fc09b2e74ced549f70cb5cbee89050a6475ea4dada0c8fc",
-        .zeroMapCount = 1,
-        .callerProcedureLowPlane = 165,
+        .zeroTemplate = "zero_h18_template",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 = "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+        .zeroMapCount = 2,
+        .callerProcedureLowPlane = 163,
     },
 
 };
